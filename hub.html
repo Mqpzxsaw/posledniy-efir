@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ПОСЛЕДНИЙ ЭФИР · ХАБ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#06070b;color:#dfe3ea;font-family:'Segoe UI',Roboto,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+#grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:1;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/></svg>");background-size:170px 170px;animation:grain .6s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+#scan{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.09;background:repeating-linear-gradient(0deg,rgba(0,0,0,.4) 0,rgba(0,0,0,.4) 1px,transparent 1px,transparent 3px)}
+#vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(0,0,0,.9) 100%)}
+main{position:relative;z-index:2;width:100%;max-width:760px;padding:40px 20px 60px;text-align:center}
+.rec{display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:4px;color:#d8dbe2;border:1px solid #333846;padding:7px 16px;border-radius:3px;background:rgba(5,6,10,.6)}
+.rec i{width:10px;height:10px;border-radius:50%;background:#e8323e;animation:blnk 1.4s infinite}
+@keyframes blnk{0%,100%{opacity:1}50%{opacity:.15}}
+h1{font-family:Georgia,'Times New Roman',serif;color:#e8e3d8;letter-spacing:4px;font-size:clamp(30px,6vw,52px);margin:18px 0 4px;text-shadow:0 0 50px rgba(150,10,30,.5);animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{filter:drop-shadow(0 0 14px rgba(200,30,55,.45))}50%{filter:drop-shadow(0 0 24px rgba(255,60,85,.65))}}
+.sub{color:#8a93a3;font-family:ui-monospace,monospace;letter-spacing:3px;font-size:11px;text-transform:uppercase}
+.ver{display:inline-block;margin-top:10px;font-family:ui-monospace,monospace;color:#4dff9a;font-size:12px;letter-spacing:2px;border:1px solid #1d5a38;border-radius:16px;padding:5px 14px;background:rgba(10,26,16,.6)}
+p.desc{color:#b0b6c2;line-height:1.75;font-size:14px;max-width:600px;margin:22px auto}
+.btns{display:flex;flex-direction:column;gap:12px;align-items:center;margin:26px 0 10px}
+button,.btn{font-family:inherit;cursor:pointer;border-radius:8px;transition:.18s;letter-spacing:2px;font-weight:700}
+#dlAll{background:#a01626;border:0;color:#fff;padding:18px 46px;font-size:16px;letter-spacing:4px;box-shadow:0 6px 30px rgba(160,22,38,.45);animation:pulse 2.5s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 6px 30px rgba(0,0,0,.4),0 0 0 rgba(189,38,53,0)}50%{box-shadow:0 6px 30px rgba(0,0,0,.4),0 0 30px rgba(189,38,53,.55)}}
+#dlAll:hover{background:#c73043;animation:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.row button,.row .btn{background:linear-gradient(180deg,#1c1f28,#0f1117);color:#e8e8ea;border:1px solid #3a2a30;padding:12px 20px;font-size:12px;border-radius:22px}
+.row button:hover,.row .btn:hover{border-color:#7a2932;color:#fff;background:linear-gradient(180deg,#252935,#13161e)}
+#status{font-family:ui-monospace,monospace;font-size:12px;color:#8adf9f;min-height:18px;margin-top:8px}
+#bar{width:320px;max-width:80vw;height:6px;background:#181a22;border-radius:3px;overflow:hidden;margin:10px auto 0;display:none}
+#barF{height:100%;width:0;background:linear-gradient(90deg,#a02532,#e5c453,#4dff9a);transition:width .15s}
+section{margin-top:34px;text-align:left;border-top:1px solid #1c1d26;padding-top:22px}
+h2{color:#bd2635;font-size:15px;letter-spacing:3px;font-family:ui-monospace,monospace;margin:0 0 12px}
+.files{font-family:ui-monospace,monospace;font-size:11.5px;color:#8a93a3;line-height:1.9;columns:2;column-gap:30px}
+.files b{color:#dfe3ea}
+code{font-family:ui-monospace,monospace;background:#12151c;border:1px solid #23242e;border-radius:5px;padding:10px 12px;display:block;color:#9fe8b0;font-size:11.5px;white-space:pre-wrap;word-break:break-word}
+.git{font-size:12.5px;color:#8a93a3;line-height:1.7}
+a{color:#ff6a78;text-decoration:none} a:hover{text-decoration:underline}
+.chlog{font-size:12.5px;color:#9aa3b0;line-height:1.8}
+.chlog b{color:#e8e3d8}
+.chlog li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div id="grain"></div><div id="scan"></div><div id="vig"></div>
+<main>
+  <div class="rec"><i></i>REC · 87.6 МГц</div>
+  <h1>ПОСЛЕДНИЙ ЭФИР</h1>
+  <div class="sub">частота 87.6 — мёртвая волна · новогодний хоррор</div>
+  <div class="ver" id="verTag">v10.77 · ВЫХОД НА БЕРЕГ</div>
+  <p class="desc">Хоррор-игра в одном HTML-файле: 4 части, 12 актов, три брата и то, что их сделало.
+  Этот хаб отдаёт <b>всё</b> одной кнопкой: игра, музыка, звуки, текстуры порта, README и исходник — архивом ZIP.
+  Обновления выкладываются сюда после каждой ревизии.</p>
+  <div class="btns">
+    <button id="dlAll">⬇ &nbsp;СКАЧАТЬ ВСЁ (ZIP)</button>
+    <div id="bar"><div id="barF"></div></div>
+    <div id="status"></div>
+    <div class="row">
+      <button id="copyCode">⧉ КОПИРОВАТЬ КОД ИГРЫ</button>
+      <button id="dlHtml">📄 ИГРА (1 ФАЙЛ)</button>
+      <a class="btn" href="index.html" target="_blank">▶ ИГРАТЬ ОНЛАЙН</a>
+    </div>
+  </div>
+
+  <section>
+    <h2>📦 ЧТО ВНУТРИ АРХИВА</h2>
+    <div class="files" id="fileList"></div>
+  </section>
+
+  <section>
+    <h2>🐙 КАК ЗАЛИТЬ НА GITHUB</h2>
+    <div class="git">
+      1. Создай репозиторий (например <b>posledniy-efir</b>) на github.com.<br>
+      2. Создай <b>Personal Access Token</b>: Settings → Developer settings → Tokens (classic) → Generate → отметь <b>repo</b>.<br>
+      3. Выполни в папке с проектом (вставив свой токен и логин):<br><br>
+      <code id="gitCmd">git remote add origin https://&lt;ТВОЙ_ТОКЕН&gt;@github.com/&lt;ЛОГИН&gt;/posledniy-efir.git
+git branch -M main
+git push -u origin main</code>
+    </div>
+  </section>
+
+  <section>
+    <h2>🕐 CHANGELOG</h2>
+    <div class="chlog">
+      <ul>
+        <li><b>v10.77 · ВЫХОД НА БЕРЕГ</b> — Тотальное тестирование всей игры (3 прогона автотеста коллизий по всем локациям). НАЙДЕНЫ И УБРАНЫ 3 НЕВИДИМЫЕ СТЕНЫ в порту: северная стена склада была «призраком» (коллайдер без меша — теперь настоящая видимая стена), у трапа яхты стояли невидимые поручни (теперь видны физически), входы на траулер и яхту закрыты видимыми ограждениями — зайти можно ТОЛЬКО в катера «Чайка-1/2». Спавн интро квартиры выведен из коллайдера. Автотест проходимости: все 5 щитков, ворота КПП, кафе, ларёк, кран, крыша контейнеров — достижимы во всех 12 актах.</li>
+        <li><b>v10.75 · СВЕТ И СВОБОДА</b> — ГЛАВНЫЙ ФИКС: в порту нельзя было двигаться — точка появления игрока оказалась внутри нового здания морвокзала (коллайдер накрывал спавн). Теперь спавн вынесен на свободную набережную, патруль монстра тоже больше не заходит в стены. Улица порта теперь ОСВЕЩЕНА ЦЕЛИКОМ: центральная аллея из фонарей со светящимися плафонами, кромка пирса ярче (8.5, радиус 22). Плата за свет: К-88 видит дальше (обзор ×1.35). На низкой графике центральных фонарей меньше — чтобы не лагало на Android.</li>
+        <li><b>v10.74 · ПОРТ-ГОРОД</b> — Порт стал живым городом у моря: белый МОРВОКЗАЛ с колоннадой, аркой и башней с светящимися часами, кафе «ПРИЧАЛ 5» с маркизами, столиками, зонтами и гирляндой, рыбный ларёк «РЫБА · КОПЧЕНИЕ», два домика смотрителей с тёплыми окнами и красными крышами. Два катера «Чайка-1» и «Чайка-2» теперь МОЖНО ПОСЕТИТЬ: трапы с пирса, палуба, штурвал, кресла, двигатель. Мелкие детали: бочки, ящики, спасательные круги, покрышки на кромке. ПОЧИНЕН 5-Й ЩИТОК: фронтон над дверью склада физически блокировал проход — теперь склад открывается свободно. Текстуры перерисованы в 1024px: гладкий бетон со швами плит, контейнеры с дверью и трафаретом, сталь с заклёпками, мелкая рябь воды — пиксели больше не «моют глаза». Анизотропная фильтрация, ярче свет порта, динамическое разрешение больше не «мылит» картинку (минимум 0.7).</li>
+        <li><b>v10.73 · ОПТИМИЗАЦИЯ</b> — Большой патч производительности: на телефонах и планшетах стало заметно плавнее (сглаживание, bloom-постобработка и VHS-плёнка отключены, тени — по настройке). Динамическое разрешение: при просадке FPS картинка сама масштабируется, а эффекты не вырезаются. Море порта легче (меньше сегментов сетки). Фон меню теперь 30 fps. Автоподбор графики по числу ядер и памяти устройства. Игру теперь можно запустить на старых телефонах без WebGL2 — автоматически подключается совместимая версия движка, а вместо чёрного экрана при проблеме показывается понятное сообщение.</li>
+        <li><b>v10.72 · МОРЕ</b> — Порт полностью перестроен: настоящий море-пирс на сваях с анимированными волнами, луной и лунной дорожкой. Траулер «Северный Луч» с ходовой палубой, рулевой рубкой и грузовыми стрелами (трап с пирса). Яхта «Волна-2» у западной стенки. Лестницы на крышу контейнерной связки и площадку крана (5 уровней высоты, всё поднимаемо). Маяк с вращающимся лучом, буи с огнями, шлюпки, силуэты судов на горизонте. Море видно отовсюду — причал стал стратегическим: К-88 не забирается на палубы и крыши.</li>
+        <li><b>v10.70 · K-88 RENEWED</b> — Часть 4 переработана. АКТ I «АРХИВ»: кассеты памяти К-88 (документы 07-К, 09-К, тетрадь К-87), К-88 предугадывает путь. АКТ II «ПОРТ»: восстановление электричества — свет включается по секторам за каждый щиток, К-88 идёт к следующему. АКТ III «РЕТРАНСЛЯТОРЫ»: вместо погони — 3 ретранслятора + настройка 87.6 МГц под давлением. Сгенерирована музыка (6 треков) и 13 звуков. Процедурные текстуры порта. Починено 9 багов (пауза, утечки GPU-памяти, NaN-свет, Escape).</li>
+        <li><b>v10.67 · MASTERPIECE</b> — первый полировочный проход: багфиксы и стабильность.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+const VER='v10.77';
+const FILES=[
+  ['index.html','игра · один файл, открывается в любом браузере'],
+  ['README.md','описание, управление, деплой'],
+  ['assets/port_concrete.png','текстура бетона причала'],
+  ['assets/port_container.png','текстура контейнеров'],
+  ['assets/port_steel.png','текстура стали'],
+  ['assets/port_water.png','текстура воды'],
+  ['music/menu.mp3','эмбиент меню'],
+  ['music/ether.mp3','эмбиент эфира'],
+  ['music/hide.mp3','эмбиент укрытия'],
+  ['music/chase.mp3','погоня'],
+  ['music/mall.mp3','ТЦ · музыкальная шкатулка'],
+  ['music/sting.mp3','стингер'],
+  ['audio/whisper.mp3','шёпот'],['audio/knock.mp3','стук'],['audio/creak.mp3','скрип'],
+  ['audio/growl.mp3','рык'],['audio/jumpscare.mp3','скример'],['audio/jumpscare2.mp3','скример 2'],
+  ['audio/heartbeat.mp3','сердцебиение'],['audio/radio_static.mp3','помехи'],['audio/thunder.mp3','гром'],
+  ['audio/step_monster.mp3','шаги твари'],['audio/ding.mp3','сигнал'],['audio/siren.mp3','сирена'],
+  ['audio/christmas.mp3','рождественская шкатулка']
+];
+document.getElementById('fileList').innerHTML=FILES.map(f=>'<div><b>'+f[0]+'</b> — '+f[1]+'</div>').join('');
+const $=id=>document.getElementById(id);
+function setStatus(t){ $('status').textContent=t; }
+async function zipAll(){
+  if(!window.JSZip){ setStatus('Не загрузился JSZip — проверь интернет'); return; }
+  $('bar').style.display='block'; $('barF').style.width='0%';
+  const zip=new JSZip();
+  for(let i=0;i<FILES.length;i++){
+    const [p]=FILES[i];
+    setStatus('Упаковка: '+p+' ('+(i+1)+'/'+FILES.length+')');
+    try{ const r=await fetch(p); if(r.ok){ const b=await r.arrayBuffer(); zip.file(p,b); } }catch(e){}
+    $('barF').style.width=((i+1)/FILES.length*90)+'%';
+  }
+  setStatus('Сжатие архива...');
+  const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='posledniy-efir-'+VER+'.zip'; a.click();
+  URL.revokeObjectURL(url); $('barF').style.width='100%';
+  setStatus('Готово! Архив скачан.'); setTimeout(()=>{$('bar').style.display='none';},3000);
+}
+$('dlAll').onclick=zipAll;
+$('dlHtml').onclick=()=>{ const a=document.createElement('a'); a.href='index.html'; a.download='posledniy-efir.html'; a.click(); setStatus('Игра скачана (один файл).'); };
+$('copyCode').onclick=async()=>{
+  try{ const r=await fetch('index.html'); const t=await r.text();
+    await navigator.clipboard.writeText(t); setStatus('Код игры скопирован в буфер ('+Math.round(t.length/1024)+' КБ).');
+  }catch(e){ setStatus('Не удалось скопировать: '+e.message); }
+};
+</script>
+</body>
+</html>
